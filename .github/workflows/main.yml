@@ -1,4 +1,4 @@
-name: Deploy static site to GitHub Pages
+name: Hello Shubham
 
 # Trigger: kab workflow chalega
 on:
@@ -6,39 +6,20 @@ on:
     branches: [main]
   workflow_dispatch: # manual run button GitHub UI se
 
-# Permissions jo GitHub Pages deploy ke liye chahiye
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Ek time par sirf ek deploy chale
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  deploy:
+  run-script:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # 1. Repo ka code runner machine par lao
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 2. Pages ko configure karo
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      # 3. Static files ko artifact me package karo
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      # 2. Node.js setup karo
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          path: .
+          node-version: 20
 
-      # 4. Artifact ko Pages par deploy karo
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # 3. JS script chalao -> output Actions log me console me dikhega
+      - name: Run JS script
+        run: node app.js
